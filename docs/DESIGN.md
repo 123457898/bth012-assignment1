@@ -210,6 +210,7 @@ The full list is also in `README.md`. The main decisions are:
 ```bash
 npm install
 npm test
+npm run tests
 npm run lint
 npm start
 ```
@@ -221,7 +222,25 @@ docker build --no-cache -t assignment1 .
 docker run --rm -it assignment1
 ```
 
-The Dockerfile is expected to clone the project's public GitHub repository, as
-required by the course instructions. The image uses Node 24 because the course
-template's current ESLint 10 / Vitest 4 toolchain requires a supported Node
-release (the original Node 23 image produced engine warnings).
+The Dockerfile clones this project's public GitHub repository inside the image,
+as required by the course instructions:
+
+```text
+https://github.com/123457898/bth012-assignment1.git
+```
+
+The image uses Node 24 because the course template's current ESLint 10 /
+Vitest 4 toolchain requires a supported Node release (the original Node 23
+image produced engine warnings).
+
+Verification completed for this submission:
+
+| Check | Result |
+| --- | --- |
+| `npm run tests` on the host | 57/57 passed |
+| `npm run lint` | passed |
+| Fresh clone of the public repository | succeeded |
+| `docker build --no-cache -t assignment1 .` | succeeded |
+| `npm run tests` inside the built image | 57/57 passed |
+| Full CLI flow in the container | `list → add 1 2 → cart → checkout`, correct `1798.00 SEK` total, exit code 0 |
+
