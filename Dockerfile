@@ -1,9 +1,13 @@
-# Use the official Node.js 23 image from Amazon ECR Public Gallery
-FROM public.ecr.aws/docker/library/node:23
+# Use a pinned Node.js image supported by the template's current toolchain.
+FROM public.ecr.aws/docker/library/node:24
 
 WORKDIR /app
 
-# Update the below line, so that it uses the https url to your git repo on github
-RUN git clone https://github.com/pobengtsson/bth012-a1-part-a.git .
+# The course grader builds this image after cloning the repository. Clone the
+# submitted public repository inside the image as required by the assignment.
+RUN git clone https://github.com/123457898/bth012-assignment1.git .
+
+# Install the exact dependency versions used for development and tests.
+RUN npm ci
 
 ENTRYPOINT ["node", "src/index.js"]
